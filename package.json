@@ -1,0 +1,37 @@
+{
+  "name": "homenoc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HomeNOC: home network operations and monitoring platform",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "web",
+    "agent",
+    "tools/local-backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web && npm run build -w agent",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w agent",
+    "lint": "eslint .",
+    "test": "npm run test:db && npm run test -w agent && npm run test -w web",
+    "test:db": "vitest run --root supabase",
+    "local-backend": "npm start -w tools/local-backend"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@eslint/js": "^10.0.1",
+    "@types/net-snmp": "^3.23.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

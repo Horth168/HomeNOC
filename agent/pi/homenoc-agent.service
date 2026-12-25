@@ -1,0 +1,48 @@
+[Unit]
+Description=HomeNOC monitoring agent
+Wants=network-online.target
+After=network-online.target time-sync.target
+StartLimitIntervalSec=0
+
+[Service]
+User=homenoc
+Group=homenoc
+Environment=HOMENOC_AGENT_ROOT=/var/lib/homenoc-agent
+# Ookla's speed test looks here for the answer to its licence question.
+Environment=HOME=/var/lib/homenoc-agent
+WorkingDirectory=/var/lib/homenoc-agent
+ExecStart=/opt/homenoc-agent/node/bin/node /opt/homenoc-agent/app/dist/index.js run
+Restart=on-failure
+RestartSec=30
+# 2 means a person has to act first, for example after the agent was revoked in the app.
+RestartPreventExitStatus=2
+TimeoutStopSec=60
+
+# Everything else on this Raspberry Pi, such as Pi-hole, comes first.
+Nice=10
+CPUWeight=20
+IOSchedulingClass=idle
+# Raspberry Pi OS often ignores MemoryMax, so Node.js gets a limit of its own too.
+MemoryMax=350M
+Environment=NODE_OPTIONS=--max-old-space-size=192
+TasksMax=200
+OOMScoreAdjust=500
+
+# It may write only to its own data folder. Raw network access is for ping.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/homenoc-agent
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

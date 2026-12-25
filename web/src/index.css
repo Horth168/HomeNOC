@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  /* Apple devices use their own San Francisco font; every other device gets Geist, as in My Money. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-dim: var(--dim); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-crit: var(--crit); --color-idle: var(--idle);
+  --color-down: var(--down); --color-up: var(--up); --color-third: var(--third);
+}
+:root {
+  color-scheme: light;
+  --bg: #eaf1fb; --a1: #8cc0ff; --a2: #8fe3ea; --a3: #dccdff; --blob: .62;
+  --surface: #f6f9fe; --raised: #fff; --card: rgb(255 255 255 / .6); --fill: rgb(70 96 140 / .1); --line: rgb(24 48 92 / .11);
+  --edge: rgb(255 255 255 / .95); --edge-2: rgb(255 255 255 / .35); --chrome: rgb(255 255 255 / .55); --sheet: rgb(246 250 255 / .84); --pop: rgb(252 253 255 / .95); --thumb: #fff;
+  --ink: #0a121f; --dim: #48566b; --accent: #094fad; --btn: #115fcd; --accent-soft: rgb(30 120 240 / .16); --on-accent: #fff;
+  --ok: #0a6233; --warn: #7f4b00; --crit: #a9152e; --idle: #66738a; --ok-dot: #12b76a; --accent-dot: var(--accent); --warn-dot: #f0a41c; --crit-dot: #f43f5e; --idle-dot: #8592a8; --down: #0a6fdb; --up: #c2600a; --third: #7a4fd6;
+  --shadow: 0 1px 1px rgb(12 34 72 / .04), 0 14px 34px -18px rgb(12 34 72 / .3); --shadow-lg: 0 30px 70px -24px rgb(6 20 48 / .45);
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+}
+.dark {
+  color-scheme: dark;
+  --bg: #050910; --a1: #0b4aa0; --a2: #0b566b; --a3: #43306e; --blob: .5;
+  --surface: #131a25; --raised: #1a2331; --card: rgb(255 255 255 / .065); --fill: rgb(255 255 255 / .085); --line: rgb(255 255 255 / .09);
+  --edge: rgb(255 255 255 / .24); --edge-2: rgb(255 255 255 / .05); --chrome: rgb(26 34 48 / .55); --sheet: rgb(18 25 36 / .82); --pop: rgb(26 34 47 / .95); --thumb: rgb(255 255 255 / .18);
+  --ink: #f1f5fb; --dim: #a8b4c6; --accent: #6cb2ff; --btn: #1762d2; --accent-soft: rgb(80 160 255 / .19); --on-accent: #fff;
+  --ok: #46dd8b; --warn: #f5c26b; --crit: #ff8093; --idle: #8b98ac; --ok-dot: #34d399; --accent-dot: var(--accent); --warn-dot: #f5b83d; --crit-dot: #fb7185; --idle-dot: #8b98ac; --down: #2f8fff; --up: #d9822b; --third: #9a78f0;
+  --shadow: 0 18px 40px -24px rgb(0 0 0 / .8); --shadow-lg: 0 30px 80px -20px rgb(0 0 0 / .85);
+}
+@layer base {
+  * { border-color: var(--line); }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--bg); }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.42; min-height: 100dvh; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 680; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-weight: 740; letter-spacing: -.035em; }
+  button, [role='button'], summary { cursor: pointer; touch-action: manipulation; }
+  button, nav a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  input, textarea { font-size: 16px; }
+  @media (min-width: 640px) { input, textarea { font-size: 14px; } }
+}
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .field { width: 100%; min-height: 44px; border: 1px solid transparent; background: var(--fill); color: var(--ink); border-radius: 17px; padding: 9px 16px; transition: background-color .2s, box-shadow .2s; }
+  .field::placeholder { color: var(--dim); }
+  .field:focus { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 99px; font-weight: 640; font-size: 15px; background: var(--fill); color: var(--ink); white-space: nowrap;
+    transition: scale .55s var(--spring), background-color .25s, opacity .2s, filter .2s; }
+  .btn:active:not(:disabled) { scale: .94; transition-duration: .12s; }
+  .btn:disabled { opacity: .5; }
+  .btn-main { background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 90%, #fff), var(--btn)); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 10px 22px -10px color-mix(in srgb, var(--btn) 80%, transparent); }
+  .acts .btn:not(.btn-main) { background-color: var(--card); box-shadow: var(--shadow), inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--edge-2); }
+  .btn-danger { color: var(--crit); }
+  .btn-icon { padding: 0; width: 44px; }
+  .btn-round { position: relative; display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow); transition: scale .55s var(--spring); } .btn-round:active { scale: .88; transition-duration: .12s; }
+  .btn-round svg { animation: spin-in .6s var(--spring); }
+  @media (hover: hover) { .btn:hover:not(:disabled) { background-color: color-mix(in srgb, var(--fill), var(--ink) 7%); } .btn-main:hover:not(:disabled), .fab:hover { filter: brightness(1.07); } .fab:hover, .btn-round:hover { scale: 1.05; } }
+
+  /* The glass: a clear fill, a lit rim and a soft shadow. Only floating parts blur what is behind them, so scrolling stays smooth. */
+  .panel { position: relative; background: var(--card); border-radius: 26px; box-shadow: var(--shadow); }
+  .glass { position: relative; background: var(--chrome); -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%); box-shadow: var(--shadow-lg), inset 0 1px 0 var(--edge-2); }
+  .panel::before, .glass::before, .hero::before, .btn-round::before, .node::before { content: ''; position: absolute; z-index: 2; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(150deg, var(--edge), var(--edge-2) 38%, transparent 62%, var(--edge-2)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  a.panel, button.panel { transition: scale .55s var(--spring); } a.panel:active, button.panel:active { scale: .96; transition-duration: .12s; }
+  .node { position: relative; background: var(--pop); border-radius: 20px; box-shadow: var(--shadow); }
+  .tile { display: inline-grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 19%, transparent); color: color-mix(in srgb, var(--c) 74%, var(--ink)); box-shadow: inset 0 1px 0 var(--edge-2); }
+
+  /* One bold card that answers the page's main question. */
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; padding: 22px 22px 18px; color: #fff; background: radial-gradient(90% 120% at 100% 0, rgb(110 225 255 / .27), transparent 56%), linear-gradient(155deg, #0d62cf, #082f78 74%); box-shadow: 0 26px 46px -26px rgb(8 47 120 / .95), inset 0 1px 0 rgb(255 255 255 / .35); --edge: rgb(255 255 255 / .75); --edge-2: rgb(255 255 255 / .12); } .hero .text-dim { color: rgb(255 255 255 / .82) !important; }
+  .hero::after { content: ''; position: absolute; z-index: -1; inset: -40% auto -40% -40%; width: 34%; rotate: 18deg; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .15), transparent); animation: sheen 9s ease-in-out 1.2s infinite; }
+  .hero-v { font-size: clamp(2.6rem, 13vw, 3.6rem); font-weight: 740; letter-spacing: -.045em; line-height: 1.08; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
+  .hero dl > div { min-width: 0; padding: 11px 14px; border-radius: 19px; background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); }
+  .spark { position: relative; height: 84px; margin: 14px -22px 14px; } .spark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: reveal 1.4s var(--out) .15s backwards; }
+  .spark path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .spark b { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: #fff; animation: pop-in .6s var(--spring) 1.1s backwards; } .spark b::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #fff; animation: ping 2.4s ease-out infinite; }
+  @media (min-width: 760px) { .hero { padding: 28px 28px 22px; } .spark { margin-inline: -28px; height: 110px; } }
+
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(16px + env(safe-area-inset-top)) 2px 10px; }
+  .top::before { content: ''; position: fixed; inset: 0 0 auto; height: calc(100px + env(safe-area-inset-top)); z-index: -1; pointer-events: none; background: linear-gradient(var(--bg) 70%, transparent); opacity: 0; transition: opacity .25s; } .scrolled .top::before { opacity: 1; }
+  @media (min-width: 1024px) { .top { position: static; padding-top: 0; } .top::before { display: none; } }
+
+  .lens { position: absolute; z-index: 0; border-radius: 99px; background: var(--accent-soft); box-shadow: inset 0 1px 0 var(--edge-2), inset 0 0 0 1px var(--edge-2); transition: translate .6s var(--spring), opacity .25s; }
+  .dock a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1px; padding: 7px 0 6px; border-radius: 99px; font-size: 10.5px; font-weight: 640; color: var(--dim); transition: color .3s, scale .55s var(--spring); } .dock a:active { scale: .9; transition-duration: .12s; }
+  .dock a svg { transition: transform .6s var(--spring); } .dock [aria-current] { color: var(--accent); } .dock [aria-current] svg { transform: translateY(-1px) scale(1.08); }
+  .fab { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--btn) 78%, #fff), var(--btn)); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--btn) 85%, transparent), inset 0 1px 0 rgb(255 255 255 / .45); transition: scale .55s var(--spring), filter .2s; } .fab:active { scale: .88; transition-duration: .12s; }
+  .fab svg { transition: rotate .6s var(--spring); } .fab[aria-expanded=true] svg { rotate: 90deg; }
+  .prose-p p { margin-top: .7em; max-width: 68ch; }
+  .link { color: var(--accent); } .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* Grouped list, as in iOS Settings: separators start at the text, not at the icon. */
+  .rows > * { position: relative; } .rows > * + *::before { content: ''; position: absolute; top: 0; left: var(--inset, 62px); right: 0; height: 1px; background: var(--line); }
+  .row { display: flex; width: 100%; align-items: center; gap: 13px; min-height: 58px; padding: 9px 16px; text-align: left; transition: background-color .25s; }
+  .row:focus-visible { outline-offset: -2px; border-radius: 16px; }
+  .row:active { background: var(--fill); transition-duration: 0s; }
+  @media (hover: hover) { a.row:hover, button.row:hover { background: color-mix(in oklab, var(--fill) 50%, transparent); } }
+  /* A folder of rows: the grid row grows from nothing, so its height never has to be known. */
+  .fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .42s var(--out), opacity .25s; } .fold[data-open=true] { grid-template-rows: 1fr; opacity: 1; } .fold > div { min-height: 0; overflow: hidden; }
+  .branch { margin-left: 24px; border-left: 1.5px solid var(--line); border-top: 1px solid var(--line); } .branch .branch { margin-left: 18px; }
+  @media (width < 640px) { .branch, .branch .branch { margin-left: 13px; } .tree .row { gap: 10px; padding-inline: 12px; } }
+  .row .chev { flex: none; color: var(--idle); opacity: .7; margin-right: -4px; }
+
+  .switch { appearance: none; position: relative; flex: none; width: 50px; height: 30px; border-radius: 999px; background: color-mix(in oklab, var(--idle) 48%, transparent); cursor: pointer; transition: background-color .28s; }
+  .switch::before { content: ''; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 999px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .25); transition: transform .45s var(--spring), width .2s, left .2s; }
+  .switch:checked { background: var(--btn); } .switch:checked::before { transform: translateX(20px); }
+  .radio { appearance: none; flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--idle); cursor: pointer; transition: box-shadow .4s var(--spring); } .radio:checked { background: #fff; box-shadow: inset 0 0 0 7.5px var(--btn); }
+  .switch:active::before { width: 31px; } .switch:checked:active::before { left: -3px; }
+
+  .page > * { animation: rise .6s var(--out) backwards; }
+  .page > :nth-child(2) { animation-delay: .05s; } .page > :nth-child(3) { animation-delay: .1s; } .page > :nth-child(n+4) { animation-delay: .16s; }
+
+  /* Sheets: from below on phones, floating on larger screens. */
+  .sheet { position: fixed; flex-direction: column; padding: 0; color: var(--ink); overflow: hidden; background: var(--sheet); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); transition: translate .62s var(--spring), scale .55s var(--spring), opacity .25s; } .sheet[open] { display: flex; }
+  .sheet-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sheet::backdrop { background: rgb(4 10 22 / .34); transition: opacity .25s; }
+  .sheet[data-closing], .sheet[data-closing]::backdrop { opacity: 0; } .sheet[data-closing] { transition: translate .22s ease-in, scale .2s, opacity .2s; }
+  @starting-style { .sheet[open], .sheet[open]::backdrop { opacity: 0; } }
+  @media (max-width: 639.98px) {
+    .sheet { margin: auto auto 6px; width: calc(100% - 12px); max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - 18px); border-radius: 36px; }
+    .sheet[data-closing] { translate: 0 104%; opacity: 1; } @starting-style { .sheet[open] { translate: 0 104%; opacity: 1; } }
+  }
+  @media (min-width: 640px) {
+    .sheet { margin: auto; width: min(94vw, 34rem); max-height: 90dvh; border-radius: 36px; }
+    .sheet[data-closing] { scale: .95; } @starting-style { .sheet[open] { scale: .86; translate: 0 30px; } }
+    .sheet-side { margin: 12px 12px 12px auto; width: 36rem; height: calc(100dvh - 24px); max-height: none; }
+    .sheet-side[data-closing] { translate: 40px 0; scale: 1; } @starting-style { .sheet-side[open] { translate: 60px 0; scale: 1; } }
+  }
+
+  /* Dropdown menu: springs out of its button, on every screen size. */
+  .menu { position: fixed; inset: auto; margin: 0; padding: 6px; color: var(--ink); background: var(--pop); border-radius: 22px; overflow: hidden; flex-direction: column; opacity: 0; scale: .88; transform-origin: var(--from, top) center; transition: opacity .16s, scale .45s var(--spring), overlay .2s allow-discrete, display .2s allow-discrete; }
+  .menu:not(:popover-open) { transition-duration: .14s, .14s, .2s, .2s; } .menu:popover-open { display: flex; opacity: 1; scale: 1; } @starting-style { .menu:popover-open { opacity: 0; scale: .88; } }
+  .menu::backdrop { background: transparent; }
+  .menu-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; outline: none; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .menu-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 6px 13px; border-radius: 16px; text-align: left; font-size: 15px; font-weight: 540; }
+  .menu-item[data-hi] { background: var(--fill); } .menu-item[aria-selected=true] { color: var(--accent); font-weight: 660; }
+  .toasts { position: fixed; inset: auto 12px calc(96px + env(safe-area-inset-bottom)) 12px; margin: 0; width: auto; background: none; overflow: visible; color: var(--ink); }
+  @media (min-width: 1024px) { .toasts { inset: auto 24px 24px auto; } }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+@keyframes sheen { 0%, 62% { transform: translateX(0); } 100% { transform: translateX(560%); } }
+@keyframes reveal { from { clip-path: inset(-9px 100% 0 0); } to { clip-path: inset(-9px -9px 0 0); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.4); } } @keyframes ping { to { transform: scale(3.4); opacity: 0; } } @keyframes spin-in { from { opacity: 0; transform: rotate(-70deg) scale(.6); } } @keyframes grow-x { from { transform: scaleX(0); } }
+.draw { animation: reveal 1.1s var(--out) backwards; } .grow { transform-origin: left; animation: grow-x .9s var(--out) .15s backwards; }
+
+/* The slow-moving colour behind everything. It is what the glass has to show. */
+.sky { position: fixed; inset: -12vmax; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); transition: background-color .5s; }
+.sky i { position: absolute; width: 78vmax; height: 78vmax; border-radius: 50%; opacity: var(--blob); will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
+.sky i:nth-child(1) { top: -26vmax; right: -18vmax; background: radial-gradient(closest-side, var(--a1), transparent); }
+.sky i:nth-child(2) { bottom: -20vmax; left: -26vmax; background: radial-gradient(closest-side, var(--a2), transparent); animation-duration: 34s; animation-delay: -12s; }
+.sky i:nth-child(3) { top: 34%; left: 34%; width: 56vmax; height: 56vmax; background: radial-gradient(closest-side, var(--a3), transparent); animation-duration: 30s; animation-delay: -20s; }
+/* On phones the colour settles after about a minute: moving it for ever under blurred glass would drain the battery. */
+@media (pointer: coarse) { .sky i { animation-iteration-count: 2; } }
+@keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-7vmax, 8vmax, 0) scale(1.14); } to { transform: translate3d(8vmax, -5vmax, 0) scale(.94); } }
+.sk { background: linear-gradient(90deg, var(--fill), color-mix(in oklab, var(--fill), var(--ink) 8%), var(--fill)); background-size: 200% 100%; animation: sk 1.4s linear infinite; border-radius: 24px; }
+@keyframes sk { to { background-position: -200% 0; } }
+.toast { animation: toast .45s var(--spring); } @keyframes toast { from { transform: translateY(24px) scale(.92); opacity: 0; } }
+.pulse { position: relative; } .pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: pulse 2.4s var(--out) infinite; } @keyframes pulse { to { transform: scale(2.6); opacity: 0; } }
+/* Installed on the home screen: no pull-to-refresh or rubber-band page, like a native app. */
+@media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } }
+@media (prefers-reduced-transparency: reduce) { :root, .dark { --card: var(--surface); --chrome: var(--surface); --sheet: var(--surface); --pop: var(--surface); } .sky i { display: none; } .glass, .sheet { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root, .dark { --chrome: var(--surface); --sheet: var(--surface); --pop: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; } }
+.react-flow { --xy-background-color: transparent; --xy-edge-stroke: var(--idle); --xy-controls-button-background-color: var(--pop); --xy-controls-button-color: var(--ink); --xy-controls-button-border-color: var(--line); --xy-controls-button-background-color-hover: var(--line); --xy-attribution-background-color: transparent; }
+.react-flow__controls { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+
+/* Edge adds its own eye to password boxes; HomeNOC already has one. */
+input::-ms-reveal { display: none; }

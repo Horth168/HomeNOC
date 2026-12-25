@@ -1,0 +1,36 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.vercel/
+# Agent runtime data: pairing token, queue, logs
+agent/data/
+agent/data-*/
+# Ookla's tool is downloaded by setup-local-speedtest.bat and may not be redistributed
+agent/tools/
+# Built by agent/pi/pack.mjs
+agent/pi/out/
+# Original equipment screenshots contain serial numbers, MACs and the public IP
+HomeNOC.zip
+Screenshot*.png
+.claude/
+
+# Certificates and keys never belong in the repository
+agent/certs/
+*.crt
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.der
+# RouterOS exports hold serial numbers and sometimes passwords
+*.rsc
+*.backup
+tools/local-backend/data/
+.localdb/
+supabase/.temp/
